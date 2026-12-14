@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flavortext Gradient</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h2 aria-label="Flavortext Gradient">𝕱𝖑𝖆𝖛𝖔𝖗𝖙𝖊𝖝𝖙 𝕲𝖗𝖆𝖉𝖎𝖊𝖓𝖙</h2>
+
+<label for="text">Text</label>
+<textarea id="text" rows="3">Hello gradient world</textarea>
+
+<div class="row">
+  <div>
+    <label for="hex1">Color 1</label>
+    <div class="color"><input type="color" id="pick1" value="#ff0000" aria-label="Color 1 picker"><input type="text" id="hex1" value="FF0000"></div>
+  </div>
+  <div>
+    <label for="hex2">Color 2</label>
+    <div class="color"><input type="color" id="pick2" value="#0000ff" aria-label="Color 2 picker"><input type="text" id="hex2" value="0000FF"></div>
+  </div>
+  <div>
+    <label for="mode">Interpolate in</label>
+    <select id="mode"><option value="rgb">RGB</option><option value="hsl">HSL</option></select>
+  </div>
+</div>
+
+<label>Preview</label>
+<div id="preview"></div>
+
+<label for="out">Output</label>
+<textarea id="out" rows="6" readonly></textarea>
+<button id="copy">Copy to clipboard</button> <span id="status"></span>
+
+<script src="script.js"></script>
+</body>
+</html>

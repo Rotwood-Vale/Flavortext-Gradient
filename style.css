@@ -1,0 +1,15 @@
+/* palette borrowed from codepen.io/ry-io/pen/WbQrWdB */
+@font-face { font-family: 'Pterra'; src: url('pterra.ttf') format('truetype'); } /* from Ratwood-2.0 interface/fonts/pterra.ttf */
+body { background: #121212; color: #897472; font-family: 'Pterra', serif; max-width: 900px; margin: auto; padding: 20px; }
+h2 { text-align: center; }
+label { display: block; margin: 1em 0 .4em; }
+textarea, input[type=text], select { width: 100%; box-sizing: border-box; background: #1e1e1e; color: #897472; border: 1px solid #333; padding: 10px; font: 14px monospace; }
+textarea { resize: vertical; }
+.row { display: flex; gap: 20px; padding: 0 20px 20px; border-top: 1px solid #333; background: #1a1a1a; margin-top: 1em; }
+.row > div { flex: 1; }
+.color { display: flex; gap: .5em; align-items: center; }
+.color input[type=color] { width: 40px; height: 40px; padding: 0; border: none; background: none; cursor: pointer; }
+.bad { border-color: #c44 !important; }
+#preview { background: #000; border: 1px solid #333; padding: 20px; min-height: 1.4em; white-space: pre-wrap; font-family: 'Pterra', serif; font-size: 1.2em; }
+button { display: block; margin: 10px auto; padding: 10px 20px; font: 16px 'Pterra', serif; background: #5e1a1a; color: #897472; border: none; cursor: pointer; }
+#status { display: block; text-align: center; }

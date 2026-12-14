@@ -2,20 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flavortext Gradient</title>
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%235e1a1a'/%3E%3Cstop offset='1' stop-color='%23c59c9c'/%3E%3C/linearGradient%3E%3Crect width='16' height='16' rx='3' fill='url(%23g)'/%3E%3C/svg%3E">
 </head>
 <body>
-<h2 aria-label="Flavortext Gradient">𝕱𝖑𝖆𝖛𝖔𝖗𝖙𝖊𝖝𝖙 𝕲𝖗𝖆𝖉𝖎𝖊𝖓𝖙</h2>
+<h1 aria-label="Flavortext Gradient">𝕱𝖑𝖆𝖛𝖔𝖗𝖙𝖊𝖝𝖙 𝕲𝖗𝖆𝖉𝖎𝖊𝖓𝖙</h1>
 
 <label for="text">Text</label>
-<textarea id="text" rows="3">Hello gradient world</textarea>
+<textarea id="text" rows="6">The rats
+of the
+wood</textarea>
 
 <div class="row">
   <div>
     <label for="hex1">Color 1</label>
     <div class="color"><input type="color" id="pick1" value="#ff0000" aria-label="Color 1 picker"><input type="text" id="hex1" value="FF0000"></div>
   </div>
+  <div class="swap-cell"><label aria-hidden="true">&nbsp;</label><button id="swap" title="Swap colors" aria-label="Swap colors">⇄</button></div>
   <div>
     <label for="hex2">Color 2</label>
     <div class="color"><input type="color" id="pick2" value="#0000ff" aria-label="Color 2 picker"><input type="text" id="hex2" value="0000FF"></div>
@@ -24,6 +29,12 @@
     <label for="mode">Interpolate in</label>
     <select id="mode"><option value="rgb">RGB</option><option value="hsl">HSL</option></select>
   </div>
+  <div>
+    <label for="dir">Direction</label>
+    <select id="dir"><option value="horizontal">Horizontal</option><option value="vertical">Vertical</option></select>
+    <label class="check"><input type="checkbox" id="skip" checked> Skip blank lines</label>
+  </div>
+  <div id="strip" aria-hidden="true"></div>
 </div>
 
 <label>Preview</label>

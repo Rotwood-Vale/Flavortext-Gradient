@@ -39,6 +39,20 @@ function gradient(text, c1, c2, mode) {
   return chars.map((ch, i) => [ch, /\s/.test(ch) ? null : toHex(mix(c1, c2, n > 1 ? i / (n - 1) : 0, mode))]);
 }
 
+// Vertical: one tag per line, colour stepping from line to line. Blank lines are always untagged;
+// with skipBlank they don't take a step either.
+function gradientLines(text, c1, c2, mode, skipBlank = true) {
+  const lines = text.split('\n'), n = skipBlank ? lines.filter(l => l.trim()).length : lines.length;
+  let k = 0;
+  return lines.flatMap((line, i) => {
+    const step = skipBlank && !line.trim() ? k : k++;
+    return [
+      ...(i ? [['\n', null]] : []),
+      [line, line.trim() ? toHex(mix(c1, c2, n > 1 ? step / (n - 1) : 0, mode)) : null],
+    ];
+  });
+}
+
 function update() {
   const c1 = parseHex($('hex1').value), c2 = parseHex($('hex2').value);
   $('hex1').classList.toggle('bad', !c1);
@@ -46,7 +60,11 @@ function update() {
   if (!c1 || !c2) return;
   $('pick1').value = '#' + toHex(c1);
   $('pick2').value = '#' + toHex(c2);
-  const g = gradient($('text').value, c1, c2, $('mode').value);
+  // sampled stops so the strip shows the real HSL path, not the browser's own blend
+  $('strip').style.background = `linear-gradient(to right, ${Array.from({ length: 11 }, (_, i) => '#' + toHex(mix(c1, c2, i / 10, $('mode').value))).join()})`;
+  const vertical = $('dir').value === 'vertical';
+  $('skip').disabled = !vertical;
+  const g = (vertical ? gradientLines : gradient)($('text').value, c1, c2, $('mode').value, $('skip').checked);
   $('out').value = g.map(([ch, hex]) => hex ? `-=${hex}${ch}=-` : ch).join('');
   $('preview').replaceChildren(...g.map(([ch, hex]) => {
     const s = document.createElement('span');
@@ -58,7 +76,8 @@ function update() {
 
 $('pick1').oninput = () => { $('hex1').value = $('pick1').value.slice(1).toUpperCase(); update(); };
 $('pick2').oninput = () => { $('hex2').value = $('pick2').value.slice(1).toUpperCase(); update(); };
-['text', 'hex1', 'hex2', 'mode'].forEach(id => $(id).addEventListener('input', update));
+$('swap').onclick = () => { [$('hex1').value, $('hex2').value] = [$('hex2').value, $('hex1').value]; update(); };
+['text', 'hex1', 'hex2', 'mode', 'dir', 'skip'].forEach(id => $(id).addEventListener('input', update));
 $('copy').onclick = async () => {
   try { await navigator.clipboard.writeText($('out').value); $('status').textContent = 'Copied!'; }
   catch { $('out').select(); document.execCommand('copy'); $('status').textContent = 'Copied (fallback)'; }
@@ -68,6 +87,9 @@ $('copy').onclick = async () => {
 // self-check
 console.assert(toHex(hsl2rgb(rgb2hsl([18, 200, 77]))) === '12C84D', 'hsl roundtrip');
 console.assert(gradient('ab', [255, 255, 255], [0, 0, 0], 'rgb').map(x => x[1]).join() === 'FFFFFF,000000', 'endpoints');
+console.assert(JSON.stringify(gradientLines('a\n\nb\nc', [255, 255, 255], [0, 0, 0], 'rgb')) === JSON.stringify([['a', 'FFFFFF'], ['\n', null], ['', null], ['\n', null], ['b', '808080'], ['\n', null], ['c', '000000']]), 'vertical skips blank lines');
+console.assert(gradientLines('a\n\nb', [255, 255, 255], [0, 0, 0], 'rgb', false).map(x => x[1]).join() === 'FFFFFF,,,,000000', 'vertical counts blank lines');
+console.assert(gradientLines('a\n\nb\nc', [255, 255, 255], [0, 0, 0], 'rgb', false)[4][1] === '555555', 'blank line takes a step');
 console.assert(toHex(mix([255, 0, 0], [0, 0, 255], 0.5, 'hsl')) === 'FF00FF', 'hsl short path');
 
 update();
